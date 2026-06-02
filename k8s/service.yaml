@@ -1,0 +1,51 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: helpdesk-frontend-svc
+
+spec:
+  selector:
+    app: helpdesk-frontend
+
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+
+  type: NodePort
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: helpdesk-backend-svc
+
+spec:
+  selector:
+    app: helpdesk-backend
+
+  ports:
+    - protocol: TCP
+      port: 8000
+      targetPort: 8000
+
+  type: ClusterIP
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: helpdesk-ai-service-svc
+
+spec:
+  selector:
+    app: helpdesk-ai-service
+
+  ports:
+    - protocol: TCP
+      port: 5000
+      targetPort: 5000
+
+  type: ClusterIP

@@ -1,0 +1,28 @@
+version: '3.9'
+
+services:
+
+  backend:
+    build: ./backend
+    container_name: backend_container
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env.docker
+
+  ai-service:
+    build: ./ai-service
+    container_name: ai_service_container
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env.docker
+
+  frontend:
+    build: ./frontend
+    container_name: frontend_container
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+      - ai-service
